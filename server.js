@@ -1,6 +1,6 @@
 // Zero-dependency static server (clean URLs, gzip-free, safe path handling) for Hostinger Node.js web apps.
 const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.join(__dirname, 'public');
+const ROOT = path.join(__dirname, 'docs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]);
