@@ -145,7 +145,7 @@ function start() {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function handle(req, res) {
   const p = req.url.split('?')[0];
-  if (p === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ up: Math.round((Date.now() - RT.started) / 1000), lastCycle: RT.lastCycle, ok: RT.ok, total: RT.total, cycles: S.cycles })); return true; }
+  if (p === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ up: Math.round((Date.now() - RT.started) / 1000), lastCycle: RT.lastCycle, ok: RT.ok, total: RT.total, cycles: S.cycles, errors: RT.errors })); return true; }
   if (!DASH || !p.startsWith('/dash/' + DASH)) return false;
   const down = ALL.filter(s => (S.src[s.id] || {}).fails >= 1);
   if (p.endsWith('/data')) { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify({ rt: RT, alerts: S.alerts, down: down.map(s => ({ id: s.id, err: S.src[s.id].err })) })); return true; }
