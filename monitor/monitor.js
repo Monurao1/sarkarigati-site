@@ -21,6 +21,7 @@ function pickDir() {
 const DIR = pickDir(), FILE = path.join(DIR, 'state.json');
 let S = { src: {}, alerts: [], sent: [], lastStartMsg: 0, lastDigest: 0, cycles: 0 };
 try { S = Object.assign(S, JSON.parse(fs.readFileSync(FILE, 'utf8'))); } catch (e) { }
+if (S.v !== 2) { S = { src: {}, alerts: [], sent: [], lastStartMsg: S.lastStartMsg || 0, lastDigest: S.lastDigest || 0, cycles: 0, v: 2 }; }
 let RT = { started: Date.now(), lastCycle: 0, lastDur: 0, running: false, ok: 0, total: 0, errors: {} };
 function save() { try { fs.writeFileSync(FILE + '.tmp', JSON.stringify(S)); fs.renameSync(FILE + '.tmp', FILE); } catch (e) { } }
 
@@ -47,7 +48,7 @@ function links(html, base) {
     let h; try { h = new URL(m[1].replace(/&amp;/g, '&'), base).href; } catch (e) { continue; }
     if (!/^https?:/.test(h)) continue;
     const t = dec(m[2]);
-    if (t.length > 6 || /\.pdf($|\?)/i.test(h)) out[h] = t.slice(0, 160) || h.split('/').pop();
+    if (t.length > 6 || /\.pdf($|\?)/i.test(h)) out[stable(h)] = t.slice(0, 160) || h.split('/').pop();
   }
   return out;
 }
@@ -59,6 +60,8 @@ function rss(xml) {
   }
   return out;
 }
+const VOL = /token|sid$|session|csrf|nonce|^_|timestamp|^t$|^ts$|rand|^v$/i;
+function stable(h) { try { const u = new URL(h); let ch = false; for (const [k, v] of [...u.searchParams]) if (VOL.test(k) || v.length > 40) { u.searchParams.delete(k); ch = true; } return ch ? u.href : h; } catch (e) { return h; } }
 const relevant = t => { t = (t || '').toLowerCase(); return KW.some(k => t.includes(k)) || /\.pdf($|\?)/.test(t); };
 
 // ---------- classify / dedupe ----------
@@ -124,8 +127,9 @@ async function cycle() {
     }
     S.alerts = S.alerts.slice(0, 600);
     const off = items.filter(x => x.kind === 'official'), oth = items.filter(x => x.kind !== 'official');
-    for (const it of off.slice(0, 12)) await tg(`🔴 ${it.type}\n${it.title}\n[${it.srcName}] OFFICIAL\n${it.url}`);
-    if (off.length > 12) await tg(`🔴 +${off.length - 12} more official updates, see dashboard`);
+    if (off.length > 15) await tg(`⚠️ ${off.length} official changes in one check, probably a site layout change, not real news. Check dashboard: ${SITE}/dash/${DASH}`);
+    else for (const it of off.slice(0, 12)) await tg(`🔴 ${it.type}\n${it.title}\n[${it.srcName}] OFFICIAL\n${it.url}`);
+    if (off.length > 12 && off.length <= 15) await tg(`🔴 +${off.length - 12} more official updates, see dashboard`);
     if (oth.length) { const lines = oth.slice(0, 15).map(it => `${it.type} ${it.title}\n   (${it.srcName}) ${it.url}`); await tg(`🟡 News/aggregator signals (verify on official site)\n` + lines.join('\n') + (oth.length > 15 ? `\n+${oth.length - 15} more on dashboard` : '')); }
     // daily health digest
     if (now - S.lastDigest > 24 * 3600e3 && S.cycles > 0) {
