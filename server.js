@@ -2,7 +2,9 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, 'docs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
+const monitor = require('./monitor/monitor');
 http.createServer((req, res) => {
+  if (monitor.handle(req, res)) return;
   let p = decodeURIComponent(req.url.split('?')[0]);
   if (p.endsWith('/')) p += 'index.html';
   else if (!path.extname(p)) p += '.html';
@@ -13,4 +15,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'public, max-age=300' });
     res.end(data);
   });
-}).listen(process.env.PORT || 3000, () => console.log('listening'));
+}).listen(process.env.PORT || 3000, () => { console.log('listening'); monitor.start(); });

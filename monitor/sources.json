@@ -1,0 +1,1420 @@
+{
+ "keywords": [
+  "admit card",
+  "notification",
+  "vacancy",
+  "recruitment",
+  "result",
+  "answer key",
+  "apply online",
+  "advertisement",
+  "syllabus",
+  "exam date",
+  "yojana",
+  "scheme",
+  "scholarship",
+  "admission",
+  "counselling",
+  "merit list",
+  "cut off",
+  "final result",
+  "call letter",
+  "hall ticket",
+  "interview",
+  "physical test",
+  "document verification",
+  "corrigendum",
+  "extension",
+  "last date",
+  "online form",
+  "registration",
+  "bharti",
+  "भर्ती",
+  "एडमिट",
+  "परिणाम",
+  "अधिसूचना",
+  "आवेदन",
+  "योजना"
+ ],
+ "official": [
+  {
+   "id": "rbi",
+   "name": "RBI Opportunities",
+   "url": "https://www.rbi.org.in/Scripts/Vacancies.aspx",
+   "cat": "central"
+  },
+  {
+   "id": "rbi_notif",
+   "name": "RBI Notifications",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx",
+   "cat": "central"
+  },
+  {
+   "id": "ssc",
+   "name": "SSC",
+   "url": "https://ssc.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "upsc",
+   "name": "UPSC",
+   "url": "https://upsc.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "ibps",
+   "name": "IBPS",
+   "url": "https://www.ibps.in/",
+   "cat": "central"
+  },
+  {
+   "id": "sbi",
+   "name": "SBI Careers",
+   "url": "https://sbi.co.in/web/careers/current-openings",
+   "cat": "central"
+  },
+  {
+   "id": "nta",
+   "name": "NTA",
+   "url": "https://nta.ac.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_cdg",
+   "name": "RRB Chandigarh",
+   "url": "https://www.rrbcdg.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "dsssb",
+   "name": "DSSSB",
+   "url": "https://dsssb.delhi.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "indiapost",
+   "name": "India Post",
+   "url": "https://indiapost.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "esic",
+   "name": "ESIC",
+   "url": "https://www.esic.gov.in/recruitments",
+   "cat": "central"
+  },
+  {
+   "id": "epfo",
+   "name": "EPFO",
+   "url": "https://www.epfindia.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "lic",
+   "name": "LIC",
+   "url": "https://licindia.in/Bottom-Links/careers",
+   "cat": "central"
+  },
+  {
+   "id": "fci",
+   "name": "FCI",
+   "url": "https://fci.gov.in/recruitments.php",
+   "cat": "central"
+  },
+  {
+   "id": "drdo",
+   "name": "DRDO",
+   "url": "https://www.drdo.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "isro",
+   "name": "ISRO",
+   "url": "https://www.isro.gov.in/Careers.html",
+   "cat": "central"
+  },
+  {
+   "id": "joinindianarmy",
+   "name": "Join Indian Army",
+   "url": "https://joinindianarmy.nic.in/",
+   "cat": "central"
+  },
+  {
+   "id": "uppsc",
+   "name": "UPPSC",
+   "url": "https://uppsc.up.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "upsssc",
+   "name": "UPSSSC",
+   "url": "https://upsssc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "uppbpb",
+   "name": "UP Police Board",
+   "url": "https://uppbpb.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "bpsc",
+   "name": "BPSC",
+   "url": "https://www.bpsc.bih.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "bssc",
+   "name": "BSSC",
+   "url": "http://bssc.bihar.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "rpsc",
+   "name": "RPSC",
+   "url": "https://rpsc.rajasthan.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "hssc",
+   "name": "HSSC",
+   "url": "https://www.hssc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "mppsc",
+   "name": "MPPSC",
+   "url": "https://mppsc.mp.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "mpesb",
+   "name": "MPESB",
+   "url": "https://esb.mp.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "pib",
+   "name": "PIB Releases",
+   "url": "https://pib.gov.in/allRel.aspx",
+   "cat": "yojana"
+  },
+  {
+   "id": "myscheme",
+   "name": "myScheme",
+   "url": "https://www.myscheme.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "nsp",
+   "name": "NSP Scholarships",
+   "url": "https://scholarships.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "pminternship",
+   "name": "PM Internship",
+   "url": "https://pminternship.mca.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "skillindia",
+   "name": "Skill India",
+   "url": "https://www.skillindiadigital.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "mygov",
+   "name": "MyGov",
+   "url": "https://www.mygov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "empnews",
+   "name": "Employment News",
+   "url": "https://employmentnews.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "ssc_nic",
+   "name": "SSC (nic)",
+   "url": "https://ssc.nic.in/",
+   "cat": "central"
+  },
+  {
+   "id": "ssc_notice",
+   "name": "SSC Notices",
+   "url": "https://ssc.gov.in/home/notices",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_apply",
+   "name": "RRB Apply",
+   "url": "https://www.rrbapply.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "indianrail",
+   "name": "Indian Railways",
+   "url": "https://indianrailways.gov.in/railwayboard/view_section.jsp?lang=0&id=0,1,304,366,528",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_mumbai",
+   "name": "RRB Mumbai",
+   "url": "https://rrbmumbai.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_ald",
+   "name": "RRB Prayagraj",
+   "url": "https://www.rrbald.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_patna",
+   "name": "RRB Patna",
+   "url": "https://www.rrbpatna.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_ranchi",
+   "name": "RRB Ranchi",
+   "url": "https://www.rrbranchi.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_bhopal",
+   "name": "RRB Bhopal",
+   "url": "https://www.rrbbhopal.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_ahd",
+   "name": "RRB Ahmedabad",
+   "url": "https://www.rrbahmedabad.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_bbs",
+   "name": "RRB Bhubaneswar",
+   "url": "https://www.rrbbbs.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_secbad",
+   "name": "RRB Secunderabad",
+   "url": "https://www.rrbsecunderabad.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_kolkata",
+   "name": "RRB Kolkata",
+   "url": "https://www.rrbkolkata.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_guwahati",
+   "name": "RRB Guwahati",
+   "url": "https://www.rrbguwahati.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_chennai",
+   "name": "RRB Chennai",
+   "url": "https://www.rrbchennai.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_bengaluru",
+   "name": "RRB Bengaluru",
+   "url": "https://www.rrbbnc.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_ajmer",
+   "name": "RRB Ajmer",
+   "url": "https://www.rrbajmer.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_gkp",
+   "name": "RRB Gorakhpur",
+   "url": "https://www.rrbgkp.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_jammu",
+   "name": "RRB Jammu",
+   "url": "https://www.rrbjammu.nic.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_siliguri",
+   "name": "RRB Siliguri",
+   "url": "https://www.rrbsiliguri.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_trivandrum",
+   "name": "RRB Thiruvananthapuram",
+   "url": "https://www.rrbthiruvananthapuram.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrb_mlr",
+   "name": "RRB Malda",
+   "url": "https://www.rrbmalda.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "pnb",
+   "name": "PNB Careers",
+   "url": "https://pnb.bank.in/Recruitments.aspx",
+   "cat": "central"
+  },
+  {
+   "id": "bob",
+   "name": "Bank of Baroda Careers",
+   "url": "https://www.bankofbaroda.in/career/current-opportunities",
+   "cat": "central"
+  },
+  {
+   "id": "canara",
+   "name": "Canara Bank Careers",
+   "url": "https://canarabank.com/",
+   "cat": "central"
+  },
+  {
+   "id": "unionbank",
+   "name": "Union Bank Careers",
+   "url": "https://www.unionbankofindia.co.in/english/recruitment.aspx",
+   "cat": "central"
+  },
+  {
+   "id": "boi",
+   "name": "Bank of India Careers",
+   "url": "https://bankofindia.co.in/career",
+   "cat": "central"
+  },
+  {
+   "id": "indianbank",
+   "name": "Indian Bank Careers",
+   "url": "https://www.indianbank.in/",
+   "cat": "central"
+  },
+  {
+   "id": "idbi",
+   "name": "IDBI Careers",
+   "url": "https://www.idbibank.in/idbi-bank-careers-current-openings.asp",
+   "cat": "central"
+  },
+  {
+   "id": "nabard",
+   "name": "NABARD Careers",
+   "url": "https://www.nabard.org/careers-notices.aspx?cid=541&id=24",
+   "cat": "central"
+  },
+  {
+   "id": "sidbi",
+   "name": "SIDBI Careers",
+   "url": "https://sidbi.in/en/careers",
+   "cat": "central"
+  },
+  {
+   "id": "iob",
+   "name": "IOB Careers",
+   "url": "https://www.iob.in/Careers.aspx",
+   "cat": "central"
+  },
+  {
+   "id": "ucobank",
+   "name": "UCO Bank Careers",
+   "url": "https://www.ucobank.com/",
+   "cat": "central"
+  },
+  {
+   "id": "bom",
+   "name": "Bank of Maharashtra Careers",
+   "url": "https://bankofmaharashtra.in/current_recruitment",
+   "cat": "central"
+  },
+  {
+   "id": "psb",
+   "name": "Punjab & Sind Bank",
+   "url": "https://punjabandsindbank.co.in/content/recruitment",
+   "cat": "central"
+  },
+  {
+   "id": "cbi",
+   "name": "Central Bank of India",
+   "url": "https://www.centralbankofindia.co.in/en/recruitments",
+   "cat": "central"
+  },
+  {
+   "id": "irdai",
+   "name": "IRDAI",
+   "url": "https://irdai.gov.in/web/guest/careers",
+   "cat": "central"
+  },
+  {
+   "id": "sebi",
+   "name": "SEBI Careers",
+   "url": "https://www.sebi.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "crpf",
+   "name": "CRPF Recruitment",
+   "url": "https://crpf.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "bsf",
+   "name": "BSF Recruitment",
+   "url": "https://rectt.bsf.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "cisf",
+   "name": "CISF Recruitment",
+   "url": "https://www.cisfrectt.cisf.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "itbp",
+   "name": "ITBP Recruitment",
+   "url": "https://recruitment.itbpolice.nic.in/",
+   "cat": "central"
+  },
+  {
+   "id": "ssb",
+   "name": "SSB Recruitment",
+   "url": "https://ssbrectt.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "assamrifles",
+   "name": "Assam Rifles",
+   "url": "https://www.assamrifles.gov.in/recruitment",
+   "cat": "central"
+  },
+  {
+   "id": "navy",
+   "name": "Join Indian Navy",
+   "url": "https://www.joinindiannavy.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "iaf",
+   "name": "Indian Air Force Join",
+   "url": "https://indianairforce.nic.in/",
+   "cat": "central"
+  },
+  {
+   "id": "agniveervayu",
+   "name": "Agniveer Vayu",
+   "url": "https://agnipathvayu.cdac.in/",
+   "cat": "central"
+  },
+  {
+   "id": "coastguard",
+   "name": "Indian Coast Guard",
+   "url": "https://joinindiancoastguard.cdac.in/",
+   "cat": "central"
+  },
+  {
+   "id": "nda",
+   "name": "NDA/CDS UPSC Exam",
+   "url": "https://upsconline.nic.in/",
+   "cat": "central"
+  },
+  {
+   "id": "barc",
+   "name": "BARC Recruitment",
+   "url": "https://www.barc.gov.in/careers/",
+   "cat": "central"
+  },
+  {
+   "id": "iocl",
+   "name": "IOCL Careers",
+   "url": "https://iocl.com/recruitment-notice",
+   "cat": "central"
+  },
+  {
+   "id": "ongc",
+   "name": "ONGC Careers",
+   "url": "https://ongcindia.com/web/eng/career/recruitment-notice",
+   "cat": "central"
+  },
+  {
+   "id": "ntpc",
+   "name": "NTPC Careers",
+   "url": "https://careers.ntpc.co.in/recruitment/",
+   "cat": "central"
+  },
+  {
+   "id": "bhel",
+   "name": "BHEL Careers",
+   "url": "https://careers.bhel.in/",
+   "cat": "central"
+  },
+  {
+   "id": "gail",
+   "name": "GAIL Careers",
+   "url": "https://gailonline.com/",
+   "cat": "central"
+  },
+  {
+   "id": "sail",
+   "name": "SAIL Careers",
+   "url": "https://sail.co.in/",
+   "cat": "central"
+  },
+  {
+   "id": "coalindia",
+   "name": "Coal India Careers",
+   "url": "https://www.coalindia.in/",
+   "cat": "central"
+  },
+  {
+   "id": "powergrid",
+   "name": "Power Grid Careers",
+   "url": "https://www.powergrid.in/en/job-opportunities",
+   "cat": "central"
+  },
+  {
+   "id": "nhpc",
+   "name": "NHPC Careers",
+   "url": "https://www.nhpcindia.com/",
+   "cat": "central"
+  },
+  {
+   "id": "hal",
+   "name": "HAL Careers",
+   "url": "https://hal-india.co.in/Careers/M__122",
+   "cat": "central"
+  },
+  {
+   "id": "bel",
+   "name": "BEL Careers",
+   "url": "https://bel-india.in/careers/",
+   "cat": "central"
+  },
+  {
+   "id": "bpcl",
+   "name": "BPCL Careers",
+   "url": "https://www.bharatpetroleum.in/our-organisation/careers.aspx",
+   "cat": "central"
+  },
+  {
+   "id": "hpcl",
+   "name": "HPCL Careers",
+   "url": "https://hindustanpetroleum.com/careers",
+   "cat": "central"
+  },
+  {
+   "id": "aiims",
+   "name": "AIIMS Recruitment",
+   "url": "https://www.aiimsexams.ac.in/",
+   "cat": "central"
+  },
+  {
+   "id": "aiims_delhi",
+   "name": "AIIMS Delhi",
+   "url": "https://www.aiims.edu/",
+   "cat": "central"
+  },
+  {
+   "id": "nhm",
+   "name": "NHM",
+   "url": "https://nhm.gov.in/index1.php?lang=1&level=1&sublinkid=1087&lid=659",
+   "cat": "central"
+  },
+  {
+   "id": "icmr",
+   "name": "ICMR Careers",
+   "url": "https://www.icmr.gov.in/career",
+   "cat": "central"
+  },
+  {
+   "id": "csir",
+   "name": "CSIR Recruitment",
+   "url": "https://www.csir.res.in/",
+   "cat": "central"
+  },
+  {
+   "id": "cbse",
+   "name": "CBSE Notices",
+   "url": "https://www.cbse.gov.in/cbsenew/cbse.html",
+   "cat": "central"
+  },
+  {
+   "id": "ugcnet",
+   "name": "UGC NET",
+   "url": "https://ugcnet.nta.ac.in/",
+   "cat": "central"
+  },
+  {
+   "id": "nta_exams",
+   "name": "NTA Exams",
+   "url": "https://exams.nta.ac.in/",
+   "cat": "central"
+  },
+  {
+   "id": "cuet",
+   "name": "CUET UG",
+   "url": "https://cuet.nta.ac.in/",
+   "cat": "central"
+  },
+  {
+   "id": "neet",
+   "name": "NEET UG",
+   "url": "https://neet.nta.ac.in/",
+   "cat": "central"
+  },
+  {
+   "id": "jeemain",
+   "name": "JEE Main",
+   "url": "https://jeemain.nta.ac.in/",
+   "cat": "central"
+  },
+  {
+   "id": "nvs",
+   "name": "Navodaya Vidyalaya",
+   "url": "https://navodaya.gov.in/nvs/en/Recruitment/Recruitment/",
+   "cat": "central"
+  },
+  {
+   "id": "kvs",
+   "name": "Kendriya Vidyalaya",
+   "url": "https://kvsangathan.nic.in/employment-notice/",
+   "cat": "central"
+  },
+  {
+   "id": "supremecourt",
+   "name": "Supreme Court Recruitment",
+   "url": "https://www.sci.gov.in/recruitments/",
+   "cat": "central"
+  },
+  {
+   "id": "delhihc",
+   "name": "Delhi High Court",
+   "url": "https://delhihighcourt.nic.in/",
+   "cat": "central"
+  },
+  {
+   "id": "ssc_cgl",
+   "name": "SSC Exam Calendar",
+   "url": "https://ssc.gov.in/exam-calendar",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_nr",
+   "name": "RRC Northern Rly",
+   "url": "https://www.rrcnr.org/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_cr",
+   "name": "RRC Central Rly",
+   "url": "https://www.rrccr.com/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_wr",
+   "name": "RRC Western Rly",
+   "url": "https://www.rrc-wr.com/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_er",
+   "name": "RRC Eastern Rly",
+   "url": "https://www.rrcer.com/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_ser",
+   "name": "RRC South Eastern Rly",
+   "url": "https://www.rrcser.co.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_secr",
+   "name": "RRC SE Central Rly",
+   "url": "https://www.rrcbilaspur.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_ecr",
+   "name": "RRC East Central Rly",
+   "url": "https://www.rrcecr.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_nfr",
+   "name": "RRC NE Frontier Rly",
+   "url": "https://nfr.indianrailways.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_sr",
+   "name": "RRC Southern Rly",
+   "url": "https://rrcmas.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_scr",
+   "name": "RRC South Central Rly",
+   "url": "https://scr.indianrailways.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_swr",
+   "name": "RRC South Western Rly",
+   "url": "https://rrchubli.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_nwr",
+   "name": "RRC NW Railway",
+   "url": "https://www.rrcjaipur.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_ner",
+   "name": "RRC NE Railway",
+   "url": "https://ner.indianrailways.gov.in/",
+   "cat": "central"
+  },
+  {
+   "id": "rrc_ncr",
+   "name": "RRC North Central Rly",
+   "url": "https://www.rrcpryj.org/",
+   "cat": "central"
+  },
+  {
+   "id": "ukpsc",
+   "name": "UKPSC",
+   "url": "https://ukpsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "uksssc",
+   "name": "UKSSSC",
+   "url": "https://sssc.uk.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "jpsc",
+   "name": "JPSC",
+   "url": "https://www.jpsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "jssc",
+   "name": "JSSC",
+   "url": "https://www.jssc.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "opsc",
+   "name": "OPSC",
+   "url": "https://www.opsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "ossc",
+   "name": "OSSC",
+   "url": "https://www.ossc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "wbpsc",
+   "name": "WBPSC",
+   "url": "https://wbpsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "wbssc",
+   "name": "WBSSC",
+   "url": "https://www.westbengalssc.com/",
+   "cat": "state"
+  },
+  {
+   "id": "wbpolice",
+   "name": "WB Police Recruitment",
+   "url": "https://wbpolice.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "tnpsc",
+   "name": "TNPSC",
+   "url": "https://www.tnpsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "tnusrb",
+   "name": "TNUSRB",
+   "url": "https://www.tnusrb.tn.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "kpsc",
+   "name": "KPSC",
+   "url": "https://kpsc.kar.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "kea",
+   "name": "KEA Karnataka",
+   "url": "https://kea.kar.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "keralapsc",
+   "name": "Kerala PSC",
+   "url": "https://www.keralapsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "appsc",
+   "name": "APPSC",
+   "url": "https://psc.ap.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "tspsc",
+   "name": "TGPSC",
+   "url": "https://websitenew.tspsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "tgpolice",
+   "name": "TS Police Recruitment",
+   "url": "https://www.tgprb.in/",
+   "cat": "state"
+  },
+  {
+   "id": "gpsc",
+   "name": "GPSC",
+   "url": "https://gpsc.gujarat.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "gsssb",
+   "name": "GSSSB",
+   "url": "https://gsssb.gujarat.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "gujpolice",
+   "name": "Gujarat Police LRB",
+   "url": "https://lrbgujarat2021.in/",
+   "cat": "state"
+  },
+  {
+   "id": "mpsc",
+   "name": "MPSC Maharashtra",
+   "url": "https://mpsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "mahapariksha",
+   "name": "Mahapariksha",
+   "url": "https://mahapariksha.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "pssb",
+   "name": "PSSSB Punjab",
+   "url": "https://sssb.punjab.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "ppsc",
+   "name": "PPSC Punjab",
+   "url": "https://www.ppsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "hpsc",
+   "name": "HPSC Haryana",
+   "url": "https://hpsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "hpas",
+   "name": "HP PSC",
+   "url": "https://www.hppsc.hp.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "hpsss",
+   "name": "HP RCA",
+   "url": "https://hpsssb.hp.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "cgpsc",
+   "name": "CGPSC",
+   "url": "https://psc.cg.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "cgvyapam",
+   "name": "CG Vyapam",
+   "url": "https://vyapam.cgstate.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "jkpsc",
+   "name": "JKPSC",
+   "url": "https://jkpsc.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "jkssb",
+   "name": "JKSSB",
+   "url": "https://jkssb.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "rsmssb",
+   "name": "RSMSSB Rajasthan",
+   "url": "https://rsmssb.rajasthan.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "rajpolice",
+   "name": "Rajasthan Police",
+   "url": "https://police.rajasthan.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "bihar_police",
+   "name": "Bihar Police CSBC",
+   "url": "https://csbc.bihar.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "bpssc",
+   "name": "BPSSC Bihar",
+   "url": "https://bpssc.bih.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "btsc",
+   "name": "BTSC Bihar",
+   "url": "https://btsc.bihar.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "bihar_sarkar",
+   "name": "Bihar Staff Selection",
+   "url": "https://www.onlinebssc.com/",
+   "cat": "state"
+  },
+  {
+   "id": "bihar_health",
+   "name": "Bihar Health Dept",
+   "url": "https://state.bihar.gov.in/biharhealth",
+   "cat": "state"
+  },
+  {
+   "id": "up_police",
+   "name": "UP Police",
+   "url": "https://uppolice.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "upsssc_exam",
+   "name": "UPSSSC Exam",
+   "url": "https://upsssc.gov.in/Default.aspx",
+   "cat": "state"
+  },
+  {
+   "id": "up_basic",
+   "name": "UP Basic Education",
+   "url": "https://basicshiksha.up.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "upessc",
+   "name": "UPESSC",
+   "url": "https://upessc.up.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "delhipolice",
+   "name": "Delhi Police",
+   "url": "https://delhipolice.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "assam_adre",
+   "name": "Assam ADRE",
+   "url": "https://sebaonline.org/",
+   "cat": "state"
+  },
+  {
+   "id": "apsc",
+   "name": "APSC Assam",
+   "url": "https://apsc.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "slprb",
+   "name": "Assam Police SLPRB",
+   "url": "https://slprbassam.in/",
+   "cat": "state"
+  },
+  {
+   "id": "mizoram",
+   "name": "Mizoram PSC",
+   "url": "https://mpsc.mizoram.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "nagaland",
+   "name": "Nagaland PSC",
+   "url": "https://npsc.co.in/",
+   "cat": "state"
+  },
+  {
+   "id": "tripura",
+   "name": "Tripura TPSC",
+   "url": "https://tpsc.tripura.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "meghalaya",
+   "name": "MPSC Meghalaya",
+   "url": "https://mpsc.nic.in/",
+   "cat": "state"
+  },
+  {
+   "id": "manipur",
+   "name": "Manipur PSC",
+   "url": "https://mpscmanipur.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "goa",
+   "name": "Goa PSC",
+   "url": "https://gpsc.goa.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "sikkim",
+   "name": "Sikkim PSC",
+   "url": "https://spsc.sikkim.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "arunachal",
+   "name": "Arunachal PSC",
+   "url": "https://appsc.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "chandigarh",
+   "name": "Chandigarh Admin Recruitment",
+   "url": "https://chandigarh.gov.in/recruitments",
+   "cat": "state"
+  },
+  {
+   "id": "andaman",
+   "name": "Andaman Recruitment",
+   "url": "https://andaman.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "ladakh",
+   "name": "Ladakh Recruitment",
+   "url": "https://ladakh.gov.in/",
+   "cat": "state"
+  },
+  {
+   "id": "pmkisan",
+   "name": "PM Kisan",
+   "url": "https://pmkisan.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "pmay",
+   "name": "PM Awas Yojana",
+   "url": "https://pmaymis.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "ladli",
+   "name": "Ladki Bahin / state schemes news",
+   "url": "https://www.india.gov.in/my-government/schemes",
+   "cat": "yojana"
+  },
+  {
+   "id": "digilocker",
+   "name": "Digilocker",
+   "url": "https://www.digilocker.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "ayushman",
+   "name": "Ayushman Bharat",
+   "url": "https://pmjay.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "umang",
+   "name": "UMANG",
+   "url": "https://web.umang.gov.in/landing/",
+   "cat": "yojana"
+  },
+  {
+   "id": "kaushal",
+   "name": "NCS Jobs Portal",
+   "url": "https://www.ncs.gov.in/",
+   "cat": "yojana"
+  }
+ ],
+ "aggregators": [
+  {
+   "id": "sarkariresult",
+   "name": "SarkariResult",
+   "url": "https://www.sarkariresult.com/"
+  },
+  {
+   "id": "freejobalert",
+   "name": "FreeJobAlert",
+   "url": "https://www.freejobalert.com/"
+  },
+  {
+   "id": "sarkariexam",
+   "name": "SarkariExam",
+   "url": "https://www.sarkariexam.com/"
+  },
+  {
+   "id": "rojgarresult",
+   "name": "RojgarResult",
+   "url": "https://www.rojgarresult.com/"
+  },
+  {
+   "id": "jagranjosh",
+   "name": "Jagran Josh Govt Jobs",
+   "url": "https://www.jagranjosh.com/articles/government-jobs-1"
+  },
+  {
+   "id": "adda",
+   "name": "Adda247 Jobs",
+   "url": "https://www.adda247.com/jobs/"
+  },
+  {
+   "id": "testbook",
+   "name": "Testbook Notifications",
+   "url": "https://testbook.com/"
+  },
+  {
+   "id": "naukri_govt",
+   "name": "Sarkari Naukri Blog",
+   "url": "https://www.sarkarinaukriblog.com/"
+  },
+  {
+   "id": "employmentnews",
+   "name": "Employment News Weekly",
+   "url": "https://www.employmentnews.gov.in/"
+  }
+ ],
+ "alerts": [
+  {
+   "id": "gn_admit_card",
+   "name": "Google News: admit card",
+   "url": "https://news.google.com/rss/search?q=admit+card+sarkari+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_govt_vacancy",
+   "name": "Google News: govt vacancy",
+   "url": "https://news.google.com/rss/search?q=government+vacancy+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_yojana",
+   "name": "Google News: yojana",
+   "url": "https://news.google.com/rss/search?q=sarkari+yojana+apply+online+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_recruitment_form",
+   "name": "Google News: recruitment form",
+   "url": "https://news.google.com/rss/search?q=recruitment+online+form+last+date+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_result",
+   "name": "Google News: result",
+   "url": "https://news.google.com/rss/search?q=sarkari+result+declared+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_answer_key",
+   "name": "Google News: answer key",
+   "url": "https://news.google.com/rss/search?q=answer+key+released+exam+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_railway",
+   "name": "Google News: railway",
+   "url": "https://news.google.com/rss/search?q=railway+recruitment+RRB+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_bank",
+   "name": "Google News: bank",
+   "url": "https://news.google.com/rss/search?q=bank+recruitment+notification+PO+clerk+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_police",
+   "name": "Google News: police",
+   "url": "https://news.google.com/rss/search?q=police+recruitment+constable+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_teacher",
+   "name": "Google News: teacher",
+   "url": "https://news.google.com/rss/search?q=teacher+recruitment+notification+TET+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_hindi_bharti",
+   "name": "Google News: hindi bharti",
+   "url": "https://news.google.com/rss/search?q=सरकारी+भर्ती+नोटिफिकेशन+जारी+when:1d&hl=hi&gl=IN&ceid=IN:hi"
+  },
+  {
+   "id": "gn_hindi_admit",
+   "name": "Google News: hindi admit",
+   "url": "https://news.google.com/rss/search?q=एडमिट+कार्ड+जारी+when:1d&hl=hi&gl=IN&ceid=IN:hi"
+  },
+  {
+   "id": "gn_hindi_yojana",
+   "name": "Google News: hindi yojana",
+   "url": "https://news.google.com/rss/search?q=सरकारी+योजना+आवेदन+शुरू+when:1d&hl=hi&gl=IN&ceid=IN:hi"
+  },
+  {
+   "id": "gn_ssc",
+   "name": "Google News: SSC staff selection commission notice",
+   "url": "https://news.google.com/rss/search?q=SSC+staff+selection+commission+notice+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_pminternship",
+   "name": "Google News: PM Internship scheme",
+   "url": "https://news.google.com/rss/search?q=PM+Internship+scheme+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_upsssc",
+   "name": "Google News: UPSSSC notification",
+   "url": "https://news.google.com/rss/search?q=UPSSSC+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_bpsc",
+   "name": "Google News: BPSC notification",
+   "url": "https://news.google.com/rss/search?q=BPSC+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_bssc",
+   "name": "Google News: BSSC Bihar notification",
+   "url": "https://news.google.com/rss/search?q=BSSC+Bihar+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_mpesb",
+   "name": "Google News: MPESB MP recruitment",
+   "url": "https://news.google.com/rss/search?q=MPESB+MP+recruitment+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_empnews",
+   "name": "Google News: Employment News recruitment",
+   "url": "https://news.google.com/rss/search?q=Employment+News+recruitment+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_rrb",
+   "name": "Google News: RRB railway recruitment notification",
+   "url": "https://news.google.com/rss/search?q=RRB+railway+recruitment+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_rrbntpc",
+   "name": "Google News: RRB NTPC ALP Group D notification",
+   "url": "https://news.google.com/rss/search?q=RRB+NTPC+ALP+Group+D+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_upsc",
+   "name": "Google News: UPSC notification exam",
+   "url": "https://news.google.com/rss/search?q=UPSC+notification+exam+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_ibps",
+   "name": "Google News: IBPS PO clerk RRB notification",
+   "url": "https://news.google.com/rss/search?q=IBPS+PO+clerk+RRB+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_sbi",
+   "name": "Google News: SBI recruitment notification",
+   "url": "https://news.google.com/rss/search?q=SBI+recruitment+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_nda",
+   "name": "Google News: NDA CDS notification",
+   "url": "https://news.google.com/rss/search?q=NDA+CDS+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_agniveer",
+   "name": "Google News: Agniveer recruitment",
+   "url": "https://news.google.com/rss/search?q=Agniveer+recruitment+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_skill",
+   "name": "Google News: Skill India scheme launched",
+   "url": "https://news.google.com/rss/search?q=Skill+India+scheme+launched+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_rpsc",
+   "name": "Google News: RPSC RSMSSB recruitment",
+   "url": "https://news.google.com/rss/search?q=RPSC+RSMSSB+recruitment+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_uppolice",
+   "name": "Google News: UP police recruitment",
+   "url": "https://news.google.com/rss/search?q=UP+police+recruitment+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_biharpolice",
+   "name": "Google News: Bihar police recruitment CSBC",
+   "url": "https://news.google.com/rss/search?q=Bihar+police+recruitment+CSBC+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_mppolice",
+   "name": "Google News: MP police recruitment",
+   "url": "https://news.google.com/rss/search?q=MP+police+recruitment+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_hssc",
+   "name": "Google News: HSSC CET Haryana recruitment",
+   "url": "https://news.google.com/rss/search?q=HSSC+CET+Haryana+recruitment+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_ctet",
+   "name": "Google News: CTET HTET UPTET notification",
+   "url": "https://news.google.com/rss/search?q=CTET+HTET+UPTET+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_anganwadi",
+   "name": "Google News: anganwadi bharti notification",
+   "url": "https://news.google.com/rss/search?q=anganwadi+bharti+notification+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_postoffice",
+   "name": "Google News: India Post GDS recruitment",
+   "url": "https://news.google.com/rss/search?q=India+Post+GDS+recruitment+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_pmkisan",
+   "name": "Google News: PM Kisan installment",
+   "url": "https://news.google.com/rss/search?q=PM+Kisan+installment+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_scholarship",
+   "name": "Google News: scholarship apply last date",
+   "url": "https://news.google.com/rss/search?q=scholarship+apply+last+date+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  }
+ ]
+}
