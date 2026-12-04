@@ -87,6 +87,8 @@ const ist = ts => new Date(ts).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata
 
 // ---------- cycle ----------
 const ALL = [...cfg.official.map(s => ({ ...s, kind: 'official' })), ...cfg.aggregators.map(s => ({ ...s, kind: 'aggregator' })), ...cfg.alerts.map(s => ({ ...s, kind: 'alert' }))];
+let ACTIVE = ALL;
+function setOnly(ids) { const set = new Set(ids); ACTIVE = ALL.filter(s => set.has(s.id)); }
 async function checkOne(s) {
   const st = S.src[s.id], rec = { s, new: [], ok: false, err: null };
   try {
@@ -108,7 +110,7 @@ async function cycle() {
   if (RT.running) return; RT.running = true; const t0 = Date.now();
   try {
     const res = []; let i = 0;
-    await Promise.all(Array.from({ length: 16 }, async () => { while (i < ALL.length) { const s = ALL[i++]; res.push(await checkOne(s)); } }));
+    await Promise.all(Array.from({ length: 16 }, async () => { while (i < ACTIVE.length) { const s = ACTIVE[i++]; res.push(await checkOne(s)); } }));
     RT.ok = res.filter(r => r.ok).length; RT.total = res.length; RT.errors = {};
     res.filter(r => !r.ok).forEach(r => RT.errors[r.s.id] = r.err);
     // gather new items, official first, dedupe
@@ -158,4 +160,4 @@ function handle(req, res) {
 <h3>Sources failing now (${down.length})</h3><ul>${bad || '<li>none</li>'}</ul>`);
   return true;
 }
-module.exports = { start, handle, cycle, ALL, S, RT, DASH, FILE, __get: get };
+module.exports = { start, handle, cycle, setOnly, ALL, S, RT, DASH, FILE, __get: get };
