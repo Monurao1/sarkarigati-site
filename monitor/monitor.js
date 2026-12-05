@@ -165,7 +165,7 @@ async function cycle() {
     if (off.length > 12 && off.length <= 15) await tg(`🔴 +${off.length - 12} more official updates, see dashboard`);
     if (oth.length) { const lines = oth.slice(0, 15).map(it => `${it.type} ${it.title}\n   (${it.srcName}) ${it.url}`); await tg(`🟡 News/aggregator signals (verify on official site)\n` + lines.join('\n') + (oth.length > 15 ? `\n+${oth.length - 15} more on dashboard` : '')); }
     // daily health digest
-    if (now - S.lastDigest > 24 * 3600e3 && S.cycles > 0) {
+    if (process.env.HELPER !== '1' && now - S.lastDigest > 24 * 3600e3 && S.cycles > 0) {
       S.lastDigest = now; const down = ALL.filter(s => (S.src[s.id] || {}).fails >= 3).map(s => `${s.id} (${S.src[s.id].err})`);
       await tg(`🩺 Daily health: ${RT.ok}/${RT.total} sources OK. Down ${down.length}: ${down.slice(0, 40).join(', ') || 'none'}`);
     }
@@ -176,6 +176,7 @@ async function cycle() {
 }
 
 async function morning() {
+  if (process.env.HELPER === '1') return;
   const ist = new Date(Date.now() + 5.5 * 3600e3), day = ist.toISOString().slice(0, 10), mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
   if (S.lastMorning === day || mins < 450 || S.cycles < 2) return; S.lastMorning = day;
   const since = Date.now() - 24 * 3600e3, a = S.alerts.filter(x => x.ts >= since);

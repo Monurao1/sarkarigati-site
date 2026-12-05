@@ -1,7 +1,7 @@
 // Runs on the owner's PC (India IP): monitors only the sources the server cannot reach, sends the same Telegram alerts.
 // Usage: node pc_helper.js  (reads TELEGRAM_TOKEN/TELEGRAM_CHAT from env; state in STATE_DIR)
 const SERVER = process.env.SITE_URL || 'https://sarkarigati.brandzivio.com';
-process.env.MONITOR = '0';
+process.env.MONITOR = '0'; process.env.HELPER = '1';
 const m = require('./monitor');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 (async () => {
