@@ -26,12 +26,12 @@ let RT = { started: Date.now(), lastCycle: 0, lastDur: 0, running: false, ok: 0,
 function save() { try { fs.writeFileSync(FILE + '.tmp', JSON.stringify(S)); fs.renameSync(FILE + '.tmp', FILE); } catch (e) { } }
 
 // ---------- fetching ----------
-function get(url, hops = 0) {
+function get(url, hops = 0, extra = {}) {
   return new Promise((resolve, reject) => {
     let u; try { u = new URL(url); } catch (e) { return reject(new Error('bad url')); }
     const lib = u.protocol === 'http:' ? http : https;
-    const req = lib.get(u, { headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xml,*/*', 'Accept-Encoding': 'gzip, deflate', 'Accept-Language': 'en-IN,en;q=0.9,hi;q=0.8' }, rejectUnauthorized: false, minVersion: 'TLSv1', ciphers: 'DEFAULT:@SECLEVEL=0', secureOptions: require('constants').SSL_OP_LEGACY_SERVER_CONNECT, timeout: 20000 }, res => {
-      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && hops < 5) { res.resume(); return resolve(get(new URL(res.headers.location, u).href, hops + 1)); }
+    const req = lib.get(u, { headers: { ...extra, 'User-Agent': UA, 'Accept': 'text/html,application/xml,*/*', 'Accept-Encoding': 'gzip, deflate', 'Accept-Language': 'en-IN,en;q=0.9,hi;q=0.8' }, rejectUnauthorized: false, minVersion: 'TLSv1', ciphers: 'DEFAULT:@SECLEVEL=0', secureOptions: require('constants').SSL_OP_LEGACY_SERVER_CONNECT, timeout: 20000 }, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && hops < 5) { res.resume(); return resolve(get(new URL(res.headers.location, u).href, hops + 1, extra)); }
       if (res.statusCode >= 400) { res.resume(); return reject(new Error('HTTP ' + res.statusCode)); }
       const enc = res.headers['content-encoding']; let s = res;
       if (enc === 'gzip') s = res.pipe(zlib.createGunzip()); else if (enc === 'deflate') s = res.pipe(zlib.createInflate());
@@ -71,7 +71,8 @@ function classify(t) {
   if (/answer key|उत्तर कुंजी/.test(t)) return '🔑 ANSWER KEY';
   if (/result|merit list|cut off|cutoff|परिणाम/.test(t)) return '📊 RESULT';
   if (/apply|online form|registration|notification|recruitment|vacancy|advertisement|bharti|भर्ती|अधिसूचना|आवेदन|corrigendum|extension|last date/.test(t)) return '📝 FORM / VACANCY';
-  if (/yojana|scheme|scholarship|योजना/.test(t)) return '🏛 YOJANA';
+  if (/yuva|youth|rozgar|berozgari|bhatta|skill|internship|apprentice|startup|mudra|laptop|tablet|free coaching|scholarship|student|युवा|रोजगार|बेरोजगारी|भत्ता|प्रशिक्षण|छात्र|लैपटॉप|स्टार्टअप/.test(t) && /yojana|scheme|योजना|scholarship|internship|loan|training|coaching|भत्ता|प्रशिक्षण/.test(t)) return '🏛 YOJANA (YOUTH)';
+  if (/yojana|scheme|योजना/.test(t)) return '🏛 YOJANA';
   return '📌 UPDATE';
 }
 const STOP = new Set('the of for and in to a recruitment notification online apply 2024 2025 2026 2027 vacancy result admit card released out link download check how new date'.split(' '));
@@ -87,6 +88,29 @@ async function tg(text) {
   } catch (e) { return false; }
 }
 const ist = ts => new Date(ts).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false });
+
+
+// ---------- YouTube gap check (no API key: public search page) ----------
+const GC = new Map();
+const GSTOP = new Set('the for and 2025 2026 2027 online apply recruitment notification out released check download direct link posts vacancy'.split(' '));
+async function ytGap(title) {
+  const q = title.replace(/\s[-|–—]\s[^-|–—]{3,40}$/, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 70);
+  const ws = (q.toLowerCase().match(/[a-z0-9]{3,}|[\u0900-\u097f]{2,}/g) || []).filter(w => !GSTOP.has(w));
+  if (ws.length < 2) return '⚪ gap unknown';
+  const c = GC.get(q); if (c && Date.now() - c.ts < 6 * 3600e3) return c.v;
+  let v = '⚪ gap unknown';
+  try {
+    const html = await get('https://www.youtube.com/results?hl=en&gl=IN&search_query=' + encodeURIComponent(q + ' 2026'), 0, { Cookie: 'CONSENT=YES+1; SOCS=CAI', 'Accept-Language': 'en-IN,en;q=0.9' });
+    const m = /ytInitialData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/.exec(html); if (!m) throw new Error('no data');
+    const vids = []; (function walk(o) { if (!o || typeof o !== 'object') return; if (o.videoRenderer) vids.push(o.videoRenderer); for (const k in o) walk(o[k]); })(JSON.parse(m[1]));
+    const top = vids.slice(0, 10).map(r => ({ t: ((r.title && r.title.runs && r.title.runs[0] && r.title.runs[0].text) || '').toLowerCase(), ch: (r.ownerText && r.ownerText.runs && r.ownerText.runs[0].text) || '', vw: (r.viewCountText && (r.viewCountText.simpleText || '')) || '', age: (r.publishedTimeText && r.publishedTimeText.simpleText) || '' }));
+    const need = Math.max(2, Math.round(ws.length * 0.6));
+    const rel = top.filter(x => ws.filter(w => x.t.includes(w)).length >= need);
+    const st = rel.length <= 1 ? '🟢 OPEN' : rel.length <= 4 ? '🟡 THIN' : '🔴 CROWDED';
+    v = `${st}: YouTube par ${rel.length} milte-julte video` + (rel[0] ? ` (top: ${rel[0].vw}, ${rel[0].age})` : '');
+  } catch (e) { v = '⚪ gap check failed (' + e.message + ')'; }
+  GC.set(q, { ts: Date.now(), v }); return v;
+}
 
 // ---------- cycle ----------
 const ALL = [...cfg.official.map(s => ({ ...s, kind: 'official' })), ...cfg.aggregators.map(s => ({ ...s, kind: 'aggregator' })), ...cfg.alerts.map(s => ({ ...s, kind: 'alert' }))];
@@ -128,6 +152,8 @@ async function cycle() {
     }
     S.alerts = S.alerts.slice(0, 600);
     const off = items.filter(x => x.kind === 'official'), oth = items.filter(x => x.kind !== 'official');
+    if (off.length <= 15) { for (const it of off.slice(0, 8)) it.gap = await ytGap(it.title); }
+    for (const it of oth.filter(x => !x.type.includes('UPDATE')).slice(0, 5)) it.gap = await ytGap(it.title);
     if (off.length > 15) await tg(`⚠️ ${off.length} official changes in one check, probably a site layout change, not real news. Check dashboard: ${SITE}/dash/${DASH}`);
     else for (const it of off.slice(0, 12)) await tg(`🔴 ${it.type}\n${it.title}\n[${it.srcName}] OFFICIAL\n${it.url}`);
     if (off.length > 12 && off.length <= 15) await tg(`🔴 +${off.length - 12} more official updates, see dashboard`);
@@ -137,9 +163,23 @@ async function cycle() {
       S.lastDigest = now; const down = ALL.filter(s => (S.src[s.id] || {}).fails >= 3).map(s => `${s.id} (${S.src[s.id].err})`);
       await tg(`🩺 Daily health: ${RT.ok}/${RT.total} sources OK. Down ${down.length}: ${down.slice(0, 40).join(', ') || 'none'}`);
     }
+    await morning();
     S.cycles++; RT.lastCycle = Date.now(); RT.lastDur = Date.now() - t0; save();
   } catch (e) { console.error('cycle error', e); }
   RT.running = false;
+}
+
+async function morning() {
+  const ist = new Date(Date.now() + 5.5 * 3600e3), day = ist.toISOString().slice(0, 10), mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  if (S.lastMorning === day || mins < 450 || S.cycles < 2) return; S.lastMorning = day;
+  const since = Date.now() - 24 * 3600e3, a = S.alerts.filter(x => x.ts >= since);
+  const grp = {}; for (const x of a) (grp[x.type] = grp[x.type] || []).push(x);
+  const order = ['🎫 ADMIT CARD', '📝 FORM / VACANCY', '📊 RESULT', '🔑 ANSWER KEY', '🏛 YOJANA (YOUTH)', '🏛 YOJANA', '📌 UPDATE'];
+  const lines = [`☀️ Subah ka digest (pichhle 24 ghante): ${a.length} naye items`, `Sources OK ${RT.ok}/${RT.total}`, ''];
+  for (const t of order) if (grp[t]) { lines.push(`${t} (${grp[t].length})`); for (const x of grp[t].filter(y => y.kind === 'official').slice(0, 8).concat(grp[t].filter(y => y.kind !== 'official').slice(0, 4))) lines.push(` - ${x.title.slice(0, 90)}${x.gap ? '\n   ' + x.gap : ''}\n   ${x.url}`); }
+  if (!a.length) lines.push('Koi naya item nahi mila. Manual topics ya viewer-doubts par video socho.');
+  lines.push('', `Dashboard: ${SITE}/dash/${DASH}`);
+  await tg(lines.join('\n')); save();
 }
 let timer = null;
 function start() {
@@ -165,4 +205,4 @@ function handle(req, res) {
 <h3>Sources failing now (${down.length})</h3><ul>${bad || '<li>none</li>'}</ul>`);
   return true;
 }
-module.exports = { start, handle, cycle, setOnly, ALL, S, RT, DASH, FILE, __get: get };
+module.exports = { ytGap, start, handle, cycle, setOnly, ALL, S, RT, DASH, FILE, __get: get };

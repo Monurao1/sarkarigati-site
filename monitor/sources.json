@@ -34,7 +34,28 @@
   "परिणाम",
   "अधिसूचना",
   "आवेदन",
-  "योजना"
+  "योजना",
+  "yuva",
+  "rozgar",
+  "berozgari",
+  "bhatta",
+  "free coaching",
+  "laptop",
+  "tablet",
+  "startup",
+  "mudra",
+  "vishwakarma",
+  "internship",
+  "apprentice",
+  "rozgar mela",
+  "युवा",
+  "रोजगार",
+  "बेरोजगारी",
+  "भत्ता",
+  "छात्रवृत्ति",
+  "प्रशिक्षण",
+  "लैपटॉप",
+  "स्टार्टअप"
  ],
  "official": [
   {
@@ -1176,6 +1197,138 @@
    "name": "NCS Jobs Portal",
    "url": "https://www.ncs.gov.in/",
    "cat": "yojana"
+  },
+  {
+   "id": "msde",
+   "name": "MSDE Skill Dev Ministry",
+   "url": "https://msde.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "apprentice",
+   "name": "Apprenticeship India",
+   "url": "https://www.apprenticeshipindia.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "nsdc",
+   "name": "NSDC India",
+   "url": "https://nsdcindia.org/",
+   "cat": "yojana"
+  },
+  {
+   "id": "startupindia",
+   "name": "Startup India",
+   "url": "https://www.startupindia.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "pmkvy",
+   "name": "PMKVY",
+   "url": "https://www.pmkvyofficial.org/",
+   "cat": "yojana"
+  },
+  {
+   "id": "pmvishwakarma",
+   "name": "PM Vishwakarma",
+   "url": "https://pmvishwakarma.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "mudra",
+   "name": "Mudra Loan",
+   "url": "https://www.mudra.org.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "standupindia",
+   "name": "Stand-Up India",
+   "url": "https://www.standupmitra.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "mhrd_edu",
+   "name": "Education Ministry",
+   "url": "https://www.education.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "aicte",
+   "name": "AICTE Scholarships",
+   "url": "https://www.aicte-india.org/schemes/students-development-schemes",
+   "cat": "yojana"
+  },
+  {
+   "id": "ugc",
+   "name": "UGC Notices",
+   "url": "https://www.ugc.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "up_rojgar",
+   "name": "UP Sewayojan",
+   "url": "https://sewayojan.up.nic.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "up_scholar",
+   "name": "UP Scholarship",
+   "url": "https://scholarship.up.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "bihar_yuva",
+   "name": "Bihar Yuva Yojana (7 Nishchay)",
+   "url": "https://state.bihar.gov.in/main/",
+   "cat": "yojana"
+  },
+  {
+   "id": "mp_cmyuva",
+   "name": "MP Yuva Portal",
+   "url": "https://mpyuva.mp.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "rajasthan_rojgar",
+   "name": "Rajasthan Rajkaushal",
+   "url": "https://sso.rajasthan.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "haryana_rojgar",
+   "name": "Haryana Rozgar",
+   "url": "https://hrex.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "cg_rojgar",
+   "name": "CG Rojgar",
+   "url": "https://erojgar.cg.nic.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "jharkhand_jobs",
+   "name": "Jharkhand Yuva",
+   "url": "https://www.jharkhand.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "delhi_jobs",
+   "name": "Delhi Jobs Portal",
+   "url": "https://jobs.delhi.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "maha_rojgar",
+   "name": "Maharashtra Rojgar",
+   "url": "https://rojgar.mahaswayam.gov.in/",
+   "cat": "yojana"
+  },
+  {
+   "id": "gujarat_anubandham",
+   "name": "Gujarat Anubandham",
+   "url": "https://anubandham.gujarat.gov.in/",
+   "cat": "yojana"
   }
  ],
  "aggregators": [
@@ -1415,6 +1568,81 @@
    "id": "gn_scholarship",
    "name": "Google News: scholarship apply last date",
    "url": "https://news.google.com/rss/search?q=scholarship+apply+last+date+when:1d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_yuva_yojana",
+   "name": "Google News: yuva yojana apply online",
+   "url": "https://news.google.com/rss/search?q=yuva+yojana+apply+online+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_rozgar_bhatta",
+   "name": "Google News: berozgari bhatta rozgar bhatta apply",
+   "url": "https://news.google.com/rss/search?q=berozgari+bhatta+rozgar+bhatta+apply+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_free_coaching",
+   "name": "Google News: free coaching scheme students apply",
+   "url": "https://news.google.com/rss/search?q=free+coaching+scheme+students+apply+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_skill_scheme",
+   "name": "Google News: skill development scheme youth free training",
+   "url": "https://news.google.com/rss/search?q=skill+development+scheme+youth+free+training+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_laptop_tablet",
+   "name": "Google News: free laptop tablet yojana students",
+   "url": "https://news.google.com/rss/search?q=free+laptop+tablet+yojana+students+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_startup_loan",
+   "name": "Google News: startup loan scheme youth mudra apply",
+   "url": "https://news.google.com/rss/search?q=startup+loan+scheme+youth+mudra+apply+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_scholarship26",
+   "name": "Google News: scholarship 2026 apply online last date",
+   "url": "https://news.google.com/rss/search?q=scholarship+2026+apply+online+last+date+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_pm_vishwakarma",
+   "name": "Google News: PM Vishwakarma yojana",
+   "url": "https://news.google.com/rss/search?q=PM+Vishwakarma+yojana+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_internship_scheme",
+   "name": "Google News: PM internship scheme apply",
+   "url": "https://news.google.com/rss/search?q=PM+internship+scheme+apply+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_cm_yuva",
+   "name": "Google News: mukhyamantri yuva yojana",
+   "url": "https://news.google.com/rss/search?q=mukhyamantri+yuva+yojana+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_apprentice",
+   "name": "Google News: apprenticeship mela rozgar mela",
+   "url": "https://news.google.com/rss/search?q=apprenticeship+mela+rozgar+mela+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+   "id": "gn_y_hindi_yuva",
+   "name": "Google News: युवा योजना आवेदन शुरू",
+   "url": "https://news.google.com/rss/search?q=%E0%A4%AF%E0%A5%81%E0%A4%B5%E0%A4%BE+%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE+%E0%A4%86%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%A8+%E0%A4%B6%E0%A5%81%E0%A4%B0%E0%A5%82+when:2d&hl=hi&gl=IN&ceid=IN:hi"
+  },
+  {
+   "id": "gn_y_hindi_bhatta",
+   "name": "Google News: बेरोजगारी भत्ता योजना",
+   "url": "https://news.google.com/rss/search?q=%E0%A4%AC%E0%A5%87%E0%A4%B0%E0%A5%8B%E0%A4%9C%E0%A4%97%E0%A4%BE%E0%A4%B0%E0%A5%80+%E0%A4%AD%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%BE+%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE+when:2d&hl=hi&gl=IN&ceid=IN:hi"
+  },
+  {
+   "id": "gn_y_hindi_scholar",
+   "name": "Google News: छात्रवृत्ति योजना आवेदन",
+   "url": "https://news.google.com/rss/search?q=%E0%A4%9B%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%B5%E0%A5%83%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%BF+%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE+%E0%A4%86%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%A8+when:2d&hl=hi&gl=IN&ceid=IN:hi"
+  },
+  {
+   "id": "gn_y_hindi_skill",
+   "name": "Google News: मुफ्त प्रशिक्षण योजना युवा",
+   "url": "https://news.google.com/rss/search?q=%E0%A4%AE%E0%A5%81%E0%A4%AB%E0%A5%8D%E0%A4%A4+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B6%E0%A4%BF%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3+%E0%A4%AF%E0%A5%8B%E0%A4%9C%E0%A4%A8%E0%A4%BE+%E0%A4%AF%E0%A5%81%E0%A4%B5%E0%A4%BE+when:2d&hl=hi&gl=IN&ceid=IN:hi"
   }
  ]
 }
