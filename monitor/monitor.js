@@ -99,25 +99,30 @@ async function ytGap(title) {
   if (ws.length < 2) return { st: 'NA' };
   const c = GC.get(q); if (c && Date.now() - c.ts < 6 * 3600e3) return c.v;
   let v = { st: 'NA' };
-  try {
-    const html = await get('https://www.youtube.com/results?hl=en&gl=IN&search_query=' + encodeURIComponent(q + ' 2026'), 0, { Cookie: 'CONSENT=YES+1; SOCS=CAI', 'Accept-Language': 'en-IN,en;q=0.9' });
+  const num = t => +((t || '').replace(/[^0-9]/g, '') || 0);
+  const search = async qq => {
+    const html = await get('https://www.youtube.com/results?hl=en&gl=IN&search_query=' + encodeURIComponent(qq), 0, { Cookie: 'CONSENT=YES+1; SOCS=CAI', 'Accept-Language': 'en-IN,en;q=0.9' });
     const m = /ytInitialData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/.exec(html); if (!m) throw new Error('no data');
     const vids = []; (function walk(o) { if (!o || typeof o !== 'object') return; if (o.videoRenderer) vids.push(o.videoRenderer); for (const k in o) walk(o[k]); })(JSON.parse(m[1]));
-    const top = vids.slice(0, 10).map(r => ({ t: ((r.title && r.title.runs && r.title.runs[0] && r.title.runs[0].text) || '').toLowerCase(), ch: (r.ownerText && r.ownerText.runs && r.ownerText.runs[0].text) || '', vw: (r.viewCountText && (r.viewCountText.simpleText || '')) || '', age: (r.publishedTimeText && r.publishedTimeText.simpleText) || '' }));
-    const need = Math.max(2, Math.round(ws.length * 0.6));
-    const rel = top.filter(x => ws.filter(w => x.t.includes(w)).length >= need);
-    const st = rel.length <= 1 ? 'OPEN' : rel.length <= 4 ? 'THIN' : 'CROWDED';
+    return vids.slice(0, 20).map(r => ({ id: r.videoId, t: ((r.title && r.title.runs && r.title.runs[0] && r.title.runs[0].text) || '').toLowerCase(), vw: (r.viewCountText && (r.viewCountText.simpleText || '')) || '', age: (r.publishedTimeText && r.publishedTimeText.simpleText) || '' }));
+  };
+  try {
+    const all = new Map();
+    let sug = [];
+    try { const sr = await get('https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=en&gl=IN&q=' + encodeURIComponent(ws.slice(0, 3).join(' ')), 0); sug = (JSON.parse(sr)[1] || []).filter(x => ws.slice(0, 2).every(w => x.toLowerCase().includes(w))).slice(0, 2); } catch (e) { }
+    for (const qq of [q + ' 2026', ws.slice(0, 4).join(' '), ...sug]) { try { for (const x of await search(qq)) all.set(x.id, x); } catch (e) { if (!all.size) throw e; } }
+    const key = ws.slice(0, 5), need = Math.max(2, Math.ceil(key.length * 0.5));
+    const rel = [...all.values()].filter(x => key.filter(w => x.t.includes(w)).length >= need).sort((a, b) => num(b.vw) - num(a.vw));
+    const big = rel[0] ? num(rel[0].vw) : 0;
+    const st = rel.length <= 1 ? 'OPEN' : rel.length <= 5 && big < 50000 ? 'THIN' : 'CROWDED';
     v = { st, n: rel.length, top: rel[0] ? rel[0].vw + ', ' + rel[0].age : '' };
   } catch (e) { v = { st: 'NA', err: e.message }; }
   GC.set(q, { ts: Date.now(), v }); return v;
 }
-
-
-
 const SEP = '━━━━━━━━━━━━━━';
 function advice(g) {
   if (!g || g.st === 'NA') return '⚪ YouTube check nahi ho paaya\n👉 Khud YouTube par search karke dekho';
-  const top = g.top ? `\n   Sabse upar wala video: ${g.top}` : '';
+  const top = g.top ? `\n   Sabse bada video: ${g.top}` : '';
   if (g.st === 'OPEN') return `🟢 GREEN = KHALI JAGAH\n   YouTube par abhi sirf ${g.n} milta-julta video hai${top}\n\n👉 VIDEO BANAO, JALDI.\n   Pehle aaoge to views tumhe milenge.`;
   if (g.st === 'THIN') return `🟡 YELLOW = THODA COMPETITION\n   ${g.n} videos pehle se hain${top}\n\n👉 BANA SAKTE HO agar jaldi aao\n   ya alag angle lo (step-by-step, form kaise bhare, saaf Hindi).`;
   return `🔴 RED = BHEED\n   ${g.n}+ videos pehle se hain${top}\n\n👉 ABHI SKIP KARO.\n   Sirf tab banao jab naya angle ho ya bahut bada exam ho.`;
@@ -132,6 +137,12 @@ function fmt(it) {
 const NAV = /^(login|log in|register|registration|sign ?in|sign ?up|apply|apply now|apply online|home|contact( us)?|about( us)?|gallery|faq|sitemap|click here|know more|read more|more|download|downloads|advertisements?|current advertisements?|careers?|jobs?|browse job|companies|job detail|coming soon|error 404|submit resume|browse candidates|norms & formats|what'?s new|notifications?|news|news notifications?|results?|admit cards?|answer keys?|syllabus|privacy policy|disclaimer|help|feedback|rti|tenders?|short ad\.?|english ad|hindi ad|addendum|corrigendum|advertisement)$/i;
 const NAVX = /unblock|helpdesk|contact us|privacy|disclaimer|sitemap|\bfaq\b|feedback|click here|terms (and|&) conditions|site map|screen reader|accessibility/i;
 function realAnnouncement(t) { t = (t || '').trim(); if (NAV.test(t) || NAVX.test(t)) return false; const words = t.split(/\s+/).length; return (/\d/.test(t) && words >= 3) || words >= 5 || /\.pdf/i.test(t); }
+const JUNK = /high court|supreme court|pronouncement|judgment|judgement|cause list|\btender|quotation|\bgem bid|auction|\b(us|usa|uk|canada|australia|stockton|california|texas|fundraiser)\b|[؀-ۿ]/i;
+let COV = [], covT = 0;
+function covered(t) {
+  if (Date.now() - covT > 600e3) { covT = Date.now(); try { COV = JSON.parse(fs.readFileSync(path.join(__dirname, 'covered.json'), 'utf8')).map(s => s.toLowerCase()); } catch (e) { COV = []; } }
+  t = t.toLowerCase(); return COV.some(c => t.includes(c));
+}
 const BIG = /\b(ssc|upsc|rrb|rrc|railway|ntpc|group d|alp|ibps|sbi|rbi|nabard|po|clerk|nda|cds|police|constable|tet|ctet|uptet|upsssc|bpsc|bssc|uppsc|mppsc|rpsc|hssc|jssc|psc|army|agniveer|navy|air force|cuet|neet|jee|ugc net|nta|pm kisan|vishwakarma|internship|scholarship|rozgar|yojana)\b/i;
 
 // ---------- cycle ----------
@@ -174,14 +185,16 @@ async function cycle() {
     const now = Date.now(); S.sent = S.sent.filter(x => now - x.ts < 48 * 3600e3);
     const items = []; res.sort((a, b) => (a.s.kind === 'official' ? 0 : 1) - (b.s.kind === 'official' ? 0 : 1));
     for (const r of res) for (const n of r.new) {
-      const w = words(n.title); const tk = r.s.id + '|' + n.title.toLowerCase(); const dup = S.sent.find(x => x.url === n.url || x.tk === tk || similar(w, new Set(x.w)));
+      const w = words(n.title); const tk = r.s.id + '|' + n.title.toLowerCase(); const ty = classify(n.title);
+      const dup = S.sent.find(x => x.url === n.url || x.tk === tk || similar(w, new Set(x.w)) || (x.ty === ty && (() => { const xs = new Set(x.w); const sh = [...w].filter(z => xs.has(z)).length; return sh >= 3 && sh / Math.min(w.size, xs.size) >= 0.5; })()));
       if (dup) { const a = S.alerts.find(x => x.url === dup.url); if (a && !a.also.includes(r.s.name)) a.also.push(r.s.name); continue; }
       const it = { ts: now, type: classify(n.title), src: r.s.id, srcName: r.s.name, kind: r.s.kind, title: n.title, url: n.url, also: [] };
-      S.sent.push({ ts: now, url: n.url, w: [...w], tk }); items.push(it); S.alerts.unshift(it);
+      S.sent.push({ ts: now, url: n.url, w: [...w], tk, ty }); items.push(it); S.alerts.unshift(it);
     }
     S.alerts = S.alerts.slice(0, 600);
-    const worth = x => x.kind === 'official' ? realAnnouncement(x.title) : (BIG.test(x.title) && !x.type.includes('UPDATE'));
-    for (const x of items) x.quiet = !worth(x);
+    const worth = x => !JUNK.test(x.title) && !covered(x.title) && (x.kind === 'official' ? realAnnouncement(x.title) && (!x.type.includes('UPDATE') || BIG.test(x.title)) : (BIG.test(x.title) && !x.type.includes('UPDATE')));
+    const warm = (RT.runs = (RT.runs || 0) + 1) <= 2;
+    for (const x of items) x.quiet = warm || !worth(x);
     const off = items.filter(x => !x.quiet && x.kind === 'official'), oth = items.filter(x => !x.quiet && x.kind !== 'official');
     const rank = { OPEN: 0, THIN: 1, NA: 2, CROWDED: 3 };
     if (off.length <= 15) for (const it of off.slice(0, 8)) { it.g = await ytGap(it.title); it.gap = gapShort(it.g); }
@@ -189,13 +202,17 @@ async function cycle() {
     const toSend = [...off.slice(0, 8), ...oth.slice(0, 8)].sort((x, y) => (rank[(x.g || { st: 'NA' }).st] - rank[(y.g || { st: 'NA' }).st]) || (x.kind === 'official' ? -1 : 1));
     if (off.length > 15) await tg(`⚠️ ${off.length} official changes ek saath: shayad site ka layout badla hai, asli khabar nahi.
 Dashboard: ${SITE}/dash/${DASH}`);
-    else { for (const it of toSend) await tg(fmt(it)); const rest = off.length + oth.length - toSend.length; if (rest > 0) await tg(`➕ ${rest} aur updates hain, subah ke digest mein dikhenge.`); }
+    else if (!warm) {
+      const red = toSend.filter(x => x.g && x.g.st === 'CROWDED'), full = toSend.filter(x => !red.includes(x));
+      for (const it of full) await tg(fmt(it));
+      if (red.length) await tg(`🔴 BHEED WALE UPDATES (${red.length}) - inpar abhi video SKIP\n${SEP}\n` + red.map(x => `• ${x.type.replace(/^\S+\s/, '')}: ${x.title.slice(0, 90)}\n  ${x.srcName}\n  ${x.url}`).join('\n\n') + `\n${SEP}\nYouTube par pehle se bahut videos hain. Naya angle ho tabhi banao.`);
+      toSend.length = 0; toSend.push(...full, ...red); const rest = off.length + oth.length - toSend.length; if (rest > 0) await tg(`➕ ${rest} aur updates hain, subah ke digest mein dikhenge.`); }
     // daily health digest
     if (process.env.HELPER !== '1' && now - S.lastDigest > 24 * 3600e3 && S.cycles > 0) {
       S.lastDigest = now; const down = ALL.filter(s => (S.src[s.id] || {}).fails >= 3).map(s => `${s.id} (${S.src[s.id].err})`);
       await tg(`🩺 Daily health: ${RT.ok}/${RT.total} sources OK. Down ${down.length}: ${down.slice(0, 40).join(', ') || 'none'}`);
     }
-    await morning();
+    if (!warm) await morning();
     S.cycles++; RT.lastCycle = Date.now(); RT.lastDur = Date.now() - t0; save();
   } catch (e) { console.error('cycle error', e); }
   RT.running = false;
