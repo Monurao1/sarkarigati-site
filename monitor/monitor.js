@@ -21,7 +21,7 @@ function pickDir() {
 const DIR = pickDir(), FILE = path.join(DIR, 'state.json');
 let S = { src: {}, alerts: [], sent: [], lastStartMsg: 0, lastDigest: 0, cycles: 0 };
 try { S = Object.assign(S, JSON.parse(fs.readFileSync(FILE, 'utf8'))); } catch (e) { }
-if (S.v !== 2) { S = { src: {}, alerts: [], sent: [], lastStartMsg: S.lastStartMsg || 0, lastDigest: S.lastDigest || 0, cycles: 0, v: 2 }; }
+if (S.v !== 3) { S = { src: {}, alerts: [], sent: [], lastStartMsg: S.lastStartMsg || 0, lastDigest: S.lastDigest || 0, cycles: 0, v: 3 }; }
 let RT = { started: Date.now(), lastCycle: 0, lastDur: 0, running: false, ok: 0, total: 0, errors: {} };
 function save() { try { fs.writeFileSync(FILE + '.tmp', JSON.stringify(S)); fs.renameSync(FILE + '.tmp', FILE); } catch (e) { } }
 
@@ -48,7 +48,7 @@ function links(html, base) {
     let h; try { h = new URL(m[1].replace(/&amp;/g, '&'), base).href; } catch (e) { continue; }
     if (!/^https?:/.test(h)) continue;
     const t = dec(m[2]);
-    if (t.length > 6 || /\.pdf($|\?)/i.test(h)) out[stable(h)] = t.slice(0, 160) || h.split('/').pop();
+    if (t.length > 6 || /\.pdf($|\?)/i.test(h)) { let k = stable(h) + '#' + t.slice(0, 60), n = 1, k0 = k; while (out[k]) k = k0 + '#' + (++n); out[k] = [t.slice(0, 160) || h.split('/').pop(), h]; }
   }
   return out;
 }
@@ -56,12 +56,12 @@ function rss(xml) {
   const out = {}; const re = /<item>([\s\S]*?)<\/item>/g; let m;
   while ((m = re.exec(xml))) {
     const t = (/<title>([\s\S]*?)<\/title>/.exec(m[1]) || [])[1], l = (/<link>([\s\S]*?)<\/link>/.exec(m[1]) || [])[1];
-    if (t && l) out[dec(l.replace(/<!\[CDATA\[|\]\]>/g, ''))] = dec(t.replace(/<!\[CDATA\[|\]\]>/g, '')).slice(0, 160);
+    if (t && l) { const lu = dec(l.replace(/<!\[CDATA\[|\]\]>/g, '')); out[lu] = [dec(t.replace(/<!\[CDATA\[|\]\]>/g, '')).slice(0, 160), lu]; }
   }
   return out;
 }
 const VOL = /token|sid$|session|csrf|nonce|^_|timestamp|^t$|^ts$|rand|^v$/i;
-function stable(h) { try { const u = new URL(h); let ch = false; for (const [k, v] of [...u.searchParams]) if (VOL.test(k) || v.length > 40) { u.searchParams.delete(k); ch = true; } return ch ? u.href : h; } catch (e) { return h; } }
+function stable(h) { try { const u = new URL(h); u.hash = ''; u.hostname = u.hostname.replace(/^www\./, ''); for (const [k, v] of [...u.searchParams]) if (VOL.test(k) || v.length > 40) u.searchParams.delete(k); let r = u.href; if (r.endsWith('/') && u.pathname !== '/') r = r.slice(0, -1); return r; } catch (e) { return h; } }
 const relevant = t => { t = (t || '').toLowerCase(); return KW.some(k => t.includes(k)) || /\.pdf($|\?)/.test(t); };
 
 // ---------- classify / dedupe ----------
@@ -99,8 +99,9 @@ async function checkOne(s) {
     const cur = s.kind === 'alert' ? rss(body) : links(body, s.url);
     const n = Object.keys(cur).length; if (!n && s.kind !== 'alert') throw new Error('zero links (JS site or layout changed)');
     rec.ok = true;
-    if (st && st.links) for (const [u, t] of Object.entries(cur)) if (!(u in st.links) && (s.kind === 'alert' || relevant(t) || (s.kind === 'official' && relevant(u)))) rec.new.push({ url: u, title: t });
-    const merged = Object.assign({}, st && st.links, cur);
+    if (st && st.links) for (const [k, [t, u]] of Object.entries(cur)) if (!(k in st.links) && (s.kind === 'alert' || relevant(t) || (s.kind === 'official' && relevant(u)))) rec.new.push({ url: u, title: t });
+    const flat = {}; for (const [k, v] of Object.entries(cur)) flat[k] = v[0];
+    const merged = Object.assign({}, st && st.links, flat);
     const keys = Object.keys(merged); if (keys.length > 4000) for (const k of keys.slice(0, keys.length - 4000)) delete merged[k];
     S.src[s.id] = { links: merged, n, lastOk: Date.now(), fails: 0, err: null };
   } catch (e) {
@@ -120,10 +121,10 @@ async function cycle() {
     const now = Date.now(); S.sent = S.sent.filter(x => now - x.ts < 48 * 3600e3);
     const items = []; res.sort((a, b) => (a.s.kind === 'official' ? 0 : 1) - (b.s.kind === 'official' ? 0 : 1));
     for (const r of res) for (const n of r.new) {
-      const w = words(n.title); const dup = S.sent.find(x => x.url === n.url || similar(w, new Set(x.w)));
+      const w = words(n.title); const tk = r.s.id + '|' + n.title.toLowerCase(); const dup = S.sent.find(x => x.url === n.url || x.tk === tk || similar(w, new Set(x.w)));
       if (dup) { const a = S.alerts.find(x => x.url === dup.url); if (a && !a.also.includes(r.s.name)) a.also.push(r.s.name); continue; }
       const it = { ts: now, type: classify(n.title), src: r.s.id, srcName: r.s.name, kind: r.s.kind, title: n.title, url: n.url, also: [] };
-      S.sent.push({ ts: now, url: n.url, w: [...w] }); items.push(it); S.alerts.unshift(it);
+      S.sent.push({ ts: now, url: n.url, w: [...w], tk }); items.push(it); S.alerts.unshift(it);
     }
     S.alerts = S.alerts.slice(0, 600);
     const off = items.filter(x => x.kind === 'official'), oth = items.filter(x => x.kind !== 'official');
@@ -151,7 +152,7 @@ function start() {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function handle(req, res) {
   const p = req.url.split('?')[0];
-  if (p === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ up: Math.round((Date.now() - RT.started) / 1000), lastCycle: RT.lastCycle, ok: RT.ok, total: RT.total, cycles: S.cycles, errors: RT.errors })); return true; }
+  if (p === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ up: Math.round((Date.now() - RT.started) / 1000), lastCycle: RT.lastCycle, ok: RT.ok, total: RT.total, cycles: S.cycles, errors: RT.errors, fails: Object.fromEntries(ALL.filter(x => (S.src[x.id] || {}).fails >= 1).map(x => [x.id, S.src[x.id].fails])) })); return true; }
   if (!DASH || !p.startsWith('/dash/' + DASH)) return false;
   const down = ALL.filter(s => (S.src[s.id] || {}).fails >= 1);
   if (p.endsWith('/data')) { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify({ rt: RT, alerts: S.alerts, down: down.map(s => ({ id: s.id, err: S.src[s.id].err })) })); return true; }

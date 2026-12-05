@@ -8,7 +8,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   for (;;) {
     try {
       const h = await (await fetch(SERVER + '/health', { signal: AbortSignal.timeout(20000) })).json();
-      const ids = Object.keys(h.errors || {});
+      const ids = Object.keys(h.fails || {}).filter(id => h.fails[id] >= 3 && (m.ALL.find(x => x.id === id) || {}).kind !== 'alert');
       if (ids.length) { m.setOnly(ids); await m.cycle(); console.log(new Date().toISOString(), 'helper cycle', ids.length, 'ids, ok', m.RT.ok); }
     } catch (e) { console.log('helper error', e.message); }
     await sleep(120000);
