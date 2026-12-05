@@ -96,9 +96,9 @@ const GSTOP = new Set('the for and 2025 2026 2027 online apply recruitment notif
 async function ytGap(title) {
   const q = title.replace(/\s[-|–—]\s[^-|–—]{3,40}$/, '').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 70);
   const ws = (q.toLowerCase().match(/[a-z0-9]{3,}|[\u0900-\u097f]{2,}/g) || []).filter(w => !GSTOP.has(w));
-  if (ws.length < 2) return '⚪ gap unknown';
+  if (ws.length < 2) return { st: 'NA' };
   const c = GC.get(q); if (c && Date.now() - c.ts < 6 * 3600e3) return c.v;
-  let v = '⚪ gap unknown';
+  let v = { st: 'NA' };
   try {
     const html = await get('https://www.youtube.com/results?hl=en&gl=IN&search_query=' + encodeURIComponent(q + ' 2026'), 0, { Cookie: 'CONSENT=YES+1; SOCS=CAI', 'Accept-Language': 'en-IN,en;q=0.9' });
     const m = /ytInitialData\s*=\s*(\{[\s\S]*?\});\s*<\/script>/.exec(html); if (!m) throw new Error('no data');
@@ -106,12 +106,27 @@ async function ytGap(title) {
     const top = vids.slice(0, 10).map(r => ({ t: ((r.title && r.title.runs && r.title.runs[0] && r.title.runs[0].text) || '').toLowerCase(), ch: (r.ownerText && r.ownerText.runs && r.ownerText.runs[0].text) || '', vw: (r.viewCountText && (r.viewCountText.simpleText || '')) || '', age: (r.publishedTimeText && r.publishedTimeText.simpleText) || '' }));
     const need = Math.max(2, Math.round(ws.length * 0.6));
     const rel = top.filter(x => ws.filter(w => x.t.includes(w)).length >= need);
-    const st = rel.length <= 1 ? '🟢 OPEN' : rel.length <= 4 ? '🟡 THIN' : '🔴 CROWDED';
-    v = `${st}: YouTube par ${rel.length} milte-julte video` + (rel[0] ? ` (top: ${rel[0].vw}, ${rel[0].age})` : '');
-  } catch (e) { v = '⚪ gap check failed (' + e.message + ')'; }
+    const st = rel.length <= 1 ? 'OPEN' : rel.length <= 4 ? 'THIN' : 'CROWDED';
+    v = { st, n: rel.length, top: rel[0] ? rel[0].vw + ', ' + rel[0].age : '' };
+  } catch (e) { v = { st: 'NA', err: e.message }; }
   GC.set(q, { ts: Date.now(), v }); return v;
 }
 
+
+
+const SEP = '━━━━━━━━━━━━━━';
+function advice(g) {
+  if (!g || g.st === 'NA') return '⚪ YouTube check nahi ho paaya\n👉 Khud YouTube par search karke dekho';
+  const top = g.top ? `\n   Sabse upar wala video: ${g.top}` : '';
+  if (g.st === 'OPEN') return `🟢 GREEN = KHALI JAGAH\n   YouTube par abhi sirf ${g.n} milta-julta video hai${top}\n\n👉 VIDEO BANAO, JALDI.\n   Pehle aaoge to views tumhe milenge.`;
+  if (g.st === 'THIN') return `🟡 YELLOW = THODA COMPETITION\n   ${g.n} videos pehle se hain${top}\n\n👉 BANA SAKTE HO agar jaldi aao\n   ya alag angle lo (step-by-step, form kaise bhare, saaf Hindi).`;
+  return `🔴 RED = BHEED\n   ${g.n}+ videos pehle se hain${top}\n\n👉 ABHI SKIP KARO.\n   Sirf tab banao jab naya angle ho ya bahut bada exam ho.`;
+}
+const gapShort = g => !g || g.st === 'NA' ? '⚪ gap?' : (g.st === 'OPEN' ? '🟢' : g.st === 'THIN' ? '🟡' : '🔴') + ' ' + g.st + ' (' + g.n + ' videos)';
+function fmt(it) {
+  const head = it.kind === 'official' ? '🏛 OFFICIAL SITE PAR NAYA UPDATE' : '📰 NEWS SIGNAL (pehle official site par confirm karo)';
+  return `${head}\n${SEP}\n${it.type}\n\n${it.title}\n\n📍 Source: ${it.srcName}\n🔗 ${it.url}\n\n📺 YouTube competition:\n${advice(it.g)}\n${SEP}`;
+}
 
 // ---------- what is worth a push? ----------
 const NAV = /^(login|log in|register|registration|sign ?in|sign ?up|apply|apply now|apply online|home|contact( us)?|about( us)?|gallery|faq|sitemap|click here|know more|read more|more|download|downloads|advertisements?|current advertisements?|careers?|jobs?|browse job|companies|job detail|coming soon|error 404|submit resume|browse candidates|norms & formats|what'?s new|notifications?|news|news notifications?|results?|admit cards?|answer keys?|syllabus|privacy policy|disclaimer|help|feedback|rti|tenders?|short ad\.?|english ad|hindi ad|addendum|corrigendum|advertisement)$/i;
@@ -168,12 +183,13 @@ async function cycle() {
     const worth = x => x.kind === 'official' ? realAnnouncement(x.title) : (BIG.test(x.title) && !x.type.includes('UPDATE'));
     for (const x of items) x.quiet = !worth(x);
     const off = items.filter(x => !x.quiet && x.kind === 'official'), oth = items.filter(x => !x.quiet && x.kind !== 'official');
-    if (off.length <= 15) { for (const it of off.slice(0, 8)) it.gap = await ytGap(it.title); }
-    for (const it of oth.filter(x => !x.type.includes('UPDATE')).slice(0, 5)) it.gap = await ytGap(it.title);
-    if (off.length > 15) await tg(`⚠️ ${off.length} official changes in one check, probably a site layout change, not real news. Check dashboard: ${SITE}/dash/${DASH}`);
-    else for (const it of off.slice(0, 12)) await tg(`🔴 ${it.type}\n${it.title}\n[${it.srcName}] OFFICIAL\n${it.url}`);
-    if (off.length > 12 && off.length <= 15) await tg(`🔴 +${off.length - 12} more official updates, see dashboard`);
-    if (oth.length) { const lines = oth.slice(0, 10).map(it => `${it.type} ${it.title}\n   (${it.srcName}) ${it.url}`); await tg(`🟡 News/aggregator signals (verify on official site)\n` + lines.join('\n') + (oth.length > 15 ? `\n+${oth.length - 15} more on dashboard` : '')); }
+    const rank = { OPEN: 0, THIN: 1, NA: 2, CROWDED: 3 };
+    if (off.length <= 15) for (const it of off.slice(0, 8)) { it.g = await ytGap(it.title); it.gap = gapShort(it.g); }
+    for (const it of oth.slice(0, 8)) { it.g = await ytGap(it.title); it.gap = gapShort(it.g); }
+    const toSend = [...off.slice(0, 8), ...oth.slice(0, 8)].sort((x, y) => (rank[(x.g || { st: 'NA' }).st] - rank[(y.g || { st: 'NA' }).st]) || (x.kind === 'official' ? -1 : 1));
+    if (off.length > 15) await tg(`⚠️ ${off.length} official changes ek saath: shayad site ka layout badla hai, asli khabar nahi.
+Dashboard: ${SITE}/dash/${DASH}`);
+    else { for (const it of toSend) await tg(fmt(it)); const rest = off.length + oth.length - toSend.length; if (rest > 0) await tg(`➕ ${rest} aur updates hain, subah ke digest mein dikhenge.`); }
     // daily health digest
     if (process.env.HELPER !== '1' && now - S.lastDigest > 24 * 3600e3 && S.cycles > 0) {
       S.lastDigest = now; const down = ALL.filter(s => (S.src[s.id] || {}).fails >= 3).map(s => `${s.id} (${S.src[s.id].err})`);
@@ -211,7 +227,7 @@ function handle(req, res) {
   const p = req.url.split('?')[0];
   if (p === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ up: Math.round((Date.now() - RT.started) / 1000), lastCycle: RT.lastCycle, ok: RT.ok, total: RT.total, cycles: S.cycles, errors: RT.errors, fails: Object.fromEntries(ALL.filter(x => (S.src[x.id] || {}).fails >= 1).map(x => [x.id, S.src[x.id].fails])) })); return true; }
   if (!DASH || !p.startsWith('/dash/' + DASH)) return false;
-  if (p.endsWith('/gap')) { const q = decodeURIComponent((req.url.split('q=')[1] || '').split('&')[0]); ytGap(q || 'test').then(v => { res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end(v); }); return true; }
+  if (p.endsWith('/gap')) { const q = decodeURIComponent((req.url.split('q=')[1] || '').split('&')[0]); ytGap(q || 'test').then(v => { res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end(advice(v)); }); return true; }
   const down = ALL.filter(s => (S.src[s.id] || {}).fails >= 1);
   if (p.endsWith('/data')) { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify({ rt: RT, alerts: S.alerts, down: down.map(s => ({ id: s.id, err: S.src[s.id].err })) })); return true; }
   const rows = S.alerts.slice(0, 200).map(a => `<tr><td>${esc(ist(a.ts))}</td><td>${esc(a.type)}</td><td>${esc(a.srcName)}${a.kind !== 'official' ? ' <i>(signal)</i>' : ''}</td><td><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>${a.also.length ? '<br><small>also: ' + esc(a.also.join(', ')) + '</small>' : ''}</td></tr>`).join('');
@@ -223,4 +239,4 @@ function handle(req, res) {
 <h3>Sources failing now (${down.length})</h3><ul>${bad || '<li>none</li>'}</ul>`);
   return true;
 }
-module.exports = { ytGap, start, handle, cycle, setOnly, ALL, S, RT, DASH, FILE, __get: get };
+module.exports = { fmt, ytGap, start, handle, cycle, setOnly, ALL, S, RT, DASH, FILE, __get: get };
