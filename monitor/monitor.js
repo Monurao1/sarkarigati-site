@@ -99,7 +99,7 @@ async function checkOne(s) {
     const cur = s.kind === 'alert' ? rss(body) : links(body, s.url);
     const n = Object.keys(cur).length; if (!n && s.kind !== 'alert') throw new Error('zero links (JS site or layout changed)');
     rec.ok = true;
-    if (st && st.links) for (const [k, [t, u]] of Object.entries(cur)) if (!(k in st.links) && (s.kind === 'alert' || relevant(t) || (s.kind === 'official' && relevant(u)))) rec.new.push({ url: u, title: t });
+    if (st && st.links) for (const [k, [t, u]] of Object.entries(cur)) if (!(k in st.links) && (relevant(t) || (s.kind === 'official' && relevant(u)))) rec.new.push({ url: u, title: t });
     const flat = {}; for (const [k, v] of Object.entries(cur)) flat[k] = v[0];
     const merged = Object.assign({}, st && st.links, flat);
     const keys = Object.keys(merged); if (keys.length > 4000) for (const k of keys.slice(0, keys.length - 4000)) delete merged[k];
