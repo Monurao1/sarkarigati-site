@@ -194,6 +194,7 @@ function handle(req, res) {
   const p = req.url.split('?')[0];
   if (p === '/health') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ up: Math.round((Date.now() - RT.started) / 1000), lastCycle: RT.lastCycle, ok: RT.ok, total: RT.total, cycles: S.cycles, errors: RT.errors, fails: Object.fromEntries(ALL.filter(x => (S.src[x.id] || {}).fails >= 1).map(x => [x.id, S.src[x.id].fails])) })); return true; }
   if (!DASH || !p.startsWith('/dash/' + DASH)) return false;
+  if (p.endsWith('/gap')) { const q = decodeURIComponent((req.url.split('q=')[1] || '').split('&')[0]); ytGap(q || 'test').then(v => { res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end(v); }); return true; }
   const down = ALL.filter(s => (S.src[s.id] || {}).fails >= 1);
   if (p.endsWith('/data')) { res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify({ rt: RT, alerts: S.alerts, down: down.map(s => ({ id: s.id, err: S.src[s.id].err })) })); return true; }
   const rows = S.alerts.slice(0, 200).map(a => `<tr><td>${esc(ist(a.ts))}</td><td>${esc(a.type)}</td><td>${esc(a.srcName)}${a.kind !== 'official' ? ' <i>(signal)</i>' : ''}</td><td><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>${a.also.length ? '<br><small>also: ' + esc(a.also.join(', ')) + '</small>' : ''}</td></tr>`).join('');
