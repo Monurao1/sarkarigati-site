@@ -21,7 +21,7 @@ function pickDir() {
 const DIR = pickDir(), FILE = path.join(DIR, 'state.json');
 let S = { src: {}, alerts: [], sent: [], lastStartMsg: 0, lastDigest: 0, cycles: 0 };
 try { S = Object.assign(S, JSON.parse(fs.readFileSync(FILE, 'utf8'))); } catch (e) { }
-if (S.v !== 3) { S = { src: {}, alerts: [], sent: [], lastStartMsg: S.lastStartMsg || 0, lastDigest: S.lastDigest || 0, cycles: 0, v: 3 }; }
+if (S.v !== 4) { S = { src: {}, alerts: [], sent: [], lastStartMsg: S.lastStartMsg || 0, lastDigest: S.lastDigest || 0, cycles: 0, v: 4 }; }
 let RT = { started: Date.now(), lastCycle: 0, lastDur: 0, running: false, ok: 0, total: 0, errors: {} };
 function save() { try { fs.writeFileSync(FILE + '.tmp', JSON.stringify(S)); fs.renameSync(FILE + '.tmp', FILE); } catch (e) { } }
 
@@ -141,7 +141,7 @@ function haveLock() {
 }
 async function cycle() {
   if (RT.running) return; if (!haveLock()) return; RT.running = true; const t0 = Date.now();
-  try { const f = JSON.parse(fs.readFileSync(FILE, 'utf8')); if (f.v === 3 && f.cycles > S.cycles) S = f; } catch (e) { }
+  try { const f = JSON.parse(fs.readFileSync(FILE, 'utf8')); if (f.v === 4 && f.cycles > S.cycles) S = f; } catch (e) { }
   try {
     const res = []; let i = 0;
     await Promise.all(Array.from({ length: 16 }, async () => { while (i < ACTIVE.length) { const s = ACTIVE[i++]; res.push(await checkOne(s)); } }));
