@@ -112,6 +112,13 @@ async function ytGap(title) {
   GC.set(q, { ts: Date.now(), v }); return v;
 }
 
+
+// ---------- what is worth a push? ----------
+const NAV = /^(login|log in|register|registration|sign ?in|sign ?up|apply|apply now|apply online|home|contact( us)?|about( us)?|gallery|faq|sitemap|click here|know more|read more|more|download|downloads|advertisements?|current advertisements?|careers?|jobs?|browse job|companies|job detail|coming soon|error 404|submit resume|browse candidates|norms & formats|what'?s new|notifications?|news|news notifications?|results?|admit cards?|answer keys?|syllabus|privacy policy|disclaimer|help|feedback|rti|tenders?|short ad\.?|english ad|hindi ad|addendum|corrigendum|advertisement)$/i;
+const NAVX = /unblock|helpdesk|contact us|privacy|disclaimer|sitemap|\bfaq\b|feedback|click here|terms (and|&) conditions|site map|screen reader|accessibility/i;
+function realAnnouncement(t) { t = (t || '').trim(); if (NAV.test(t) || NAVX.test(t)) return false; const words = t.split(/\s+/).length; return (/\d/.test(t) && words >= 3) || words >= 5 || /\.pdf/i.test(t); }
+const BIG = /\b(ssc|upsc|rrb|rrc|railway|ntpc|group d|alp|ibps|sbi|rbi|nabard|po|clerk|nda|cds|police|constable|tet|ctet|uptet|upsssc|bpsc|bssc|uppsc|mppsc|rpsc|hssc|jssc|psc|army|agniveer|navy|air force|cuet|neet|jee|ugc net|nta|pm kisan|vishwakarma|internship|scholarship|rozgar|yojana)\b/i;
+
 // ---------- cycle ----------
 const ALL = [...cfg.official.map(s => ({ ...s, kind: 'official' })), ...cfg.aggregators.map(s => ({ ...s, kind: 'aggregator' })), ...cfg.alerts.map(s => ({ ...s, kind: 'alert' }))];
 let ACTIVE = ALL;
@@ -125,6 +132,7 @@ async function checkOne(s) {
     rec.ok = true;
     if (st && st.links) for (const [k, [t, u]] of Object.entries(cur)) if (!(k in st.links) && (relevant(t) || (s.kind === 'official' && relevant(u)))) rec.new.push({ url: u, title: t });
     const flat = {}; for (const [k, v] of Object.entries(cur)) flat[k] = v[0];
+    if (rec.new.length >= 8 && rec.new.length > 0.25 * n) { rec.layout = rec.new.length; rec.new = []; }
     const merged = Object.assign({}, st && st.links, flat);
     const keys = Object.keys(merged); if (keys.length > 4000) for (const k of keys.slice(0, keys.length - 4000)) delete merged[k];
     S.src[s.id] = { links: merged, n, lastOk: Date.now(), fails: 0, err: null };
@@ -157,13 +165,15 @@ async function cycle() {
       S.sent.push({ ts: now, url: n.url, w: [...w], tk }); items.push(it); S.alerts.unshift(it);
     }
     S.alerts = S.alerts.slice(0, 600);
-    const off = items.filter(x => x.kind === 'official'), oth = items.filter(x => x.kind !== 'official');
+    const worth = x => x.kind === 'official' ? realAnnouncement(x.title) : (BIG.test(x.title) && !x.type.includes('UPDATE'));
+    for (const x of items) x.quiet = !worth(x);
+    const off = items.filter(x => !x.quiet && x.kind === 'official'), oth = items.filter(x => !x.quiet && x.kind !== 'official');
     if (off.length <= 15) { for (const it of off.slice(0, 8)) it.gap = await ytGap(it.title); }
     for (const it of oth.filter(x => !x.type.includes('UPDATE')).slice(0, 5)) it.gap = await ytGap(it.title);
     if (off.length > 15) await tg(`⚠️ ${off.length} official changes in one check, probably a site layout change, not real news. Check dashboard: ${SITE}/dash/${DASH}`);
     else for (const it of off.slice(0, 12)) await tg(`🔴 ${it.type}\n${it.title}\n[${it.srcName}] OFFICIAL\n${it.url}`);
     if (off.length > 12 && off.length <= 15) await tg(`🔴 +${off.length - 12} more official updates, see dashboard`);
-    if (oth.length) { const lines = oth.slice(0, 15).map(it => `${it.type} ${it.title}\n   (${it.srcName}) ${it.url}`); await tg(`🟡 News/aggregator signals (verify on official site)\n` + lines.join('\n') + (oth.length > 15 ? `\n+${oth.length - 15} more on dashboard` : '')); }
+    if (oth.length) { const lines = oth.slice(0, 10).map(it => `${it.type} ${it.title}\n   (${it.srcName}) ${it.url}`); await tg(`🟡 News/aggregator signals (verify on official site)\n` + lines.join('\n') + (oth.length > 15 ? `\n+${oth.length - 15} more on dashboard` : '')); }
     // daily health digest
     if (process.env.HELPER !== '1' && now - S.lastDigest > 24 * 3600e3 && S.cycles > 0) {
       S.lastDigest = now; const down = ALL.filter(s => (S.src[s.id] || {}).fails >= 3).map(s => `${s.id} (${S.src[s.id].err})`);
@@ -179,7 +189,7 @@ async function morning() {
   if (process.env.HELPER === '1') return;
   const ist = new Date(Date.now() + 5.5 * 3600e3), day = ist.toISOString().slice(0, 10), mins = ist.getUTCHours() * 60 + ist.getUTCMinutes();
   if (S.lastMorning === day || mins < 450 || S.cycles < 2) return; S.lastMorning = day;
-  const since = Date.now() - 24 * 3600e3, a = S.alerts.filter(x => x.ts >= since);
+  const since = Date.now() - 24 * 3600e3, a = S.alerts.filter(x => x.ts >= since && (x.kind !== 'official' || realAnnouncement(x.title)));
   const grp = {}; for (const x of a) (grp[x.type] = grp[x.type] || []).push(x);
   const order = ['🎫 ADMIT CARD', '📝 FORM / VACANCY', '📊 RESULT', '🔑 ANSWER KEY', '🏛 YOJANA (YOUTH)', '🏛 YOJANA', '📌 UPDATE'];
   const lines = [`☀️ Subah ka digest (pichhle 24 ghante): ${a.length} naye items`, `Sources OK ${RT.ok}/${RT.total}`, ''];
