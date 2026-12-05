@@ -61,7 +61,7 @@ function rss(xml) {
   return out;
 }
 const VOL = /token|sid$|session|csrf|nonce|^_|timestamp|^t$|^ts$|rand|^v$/i;
-function stable(h) { try { const u = new URL(h); u.hash = ''; u.hostname = u.hostname.replace(/^www\./, ''); for (const [k, v] of [...u.searchParams]) if (VOL.test(k) || v.length > 40) u.searchParams.delete(k); let r = u.href; if (r.endsWith('/') && u.pathname !== '/') r = r.slice(0, -1); return r; } catch (e) { return h; } }
+function stable(h) { try { const u = new URL(h); u.hash = ''; u.hostname = u.hostname.replace(/^www\./, ''); for (const [k, v] of [...u.searchParams]) if (VOL.test(k) || v.length > 40 || (v.length >= 10 && /[a-z]/.test(v) && /[A-Z]/.test(v) && /[0-9+\/=]/.test(v))) u.searchParams.delete(k); let r = u.href; if (r.endsWith('/') && u.pathname !== '/') r = r.slice(0, -1); return r; } catch (e) { return h; } }
 const relevant = t => { t = (t || '').toLowerCase(); return KW.some(k => t.includes(k)) || /\.pdf($|\?)/.test(t); };
 
 // ---------- classify / dedupe ----------
@@ -134,8 +134,14 @@ async function checkOne(s) {
   }
   return rec;
 }
+const ME = crypto.randomBytes(6).toString('hex'), LOCK = path.join(DIR, 'lock.json');
+function haveLock() {
+  try { const l = JSON.parse(fs.readFileSync(LOCK, 'utf8')); if (l.id !== ME && Date.now() - l.ts < 3 * INTERVAL) return false; } catch (e) { }
+  try { fs.writeFileSync(LOCK, JSON.stringify({ id: ME, ts: Date.now() })); } catch (e) { } return true;
+}
 async function cycle() {
-  if (RT.running) return; RT.running = true; const t0 = Date.now();
+  if (RT.running) return; if (!haveLock()) return; RT.running = true; const t0 = Date.now();
+  try { const f = JSON.parse(fs.readFileSync(FILE, 'utf8')); if (f.v === 3 && f.cycles > S.cycles) S = f; } catch (e) { }
   try {
     const res = []; let i = 0;
     await Promise.all(Array.from({ length: 16 }, async () => { while (i < ACTIVE.length) { const s = ACTIVE[i++]; res.push(await checkOne(s)); } }));
